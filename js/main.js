@@ -52,55 +52,57 @@ function initLoader() {
     const percentText = loader.querySelector('.loader-percent');
     const statusText = loader.querySelector('.loader-status');
     
-    // Track loading progress
     let progress = 0;
-    let loadedResources = 0;
     
-    // Count all resources to load
-    const images = document.querySelectorAll('img');
-    const stylesheets = document.querySelectorAll('link[rel="stylesheet"]');
-    const scripts = document.querySelectorAll('script[src]');
-    const totalResources = images.length + stylesheets.length + scripts.length + 1;
-    
-    const updateProgress = (increment, status) => {
-        loadedResources++;
-        progress = Math.min(Math.round((loadedResources / totalResources) * 100), 99);
-        progressBar.style.width = `${progress}%`;
-        percentText.textContent = `${progress}%`;
-        if (status) statusText.textContent = status;
+    // Animate progress smoothly
+    const animateProgress = (targetProgress, status, callback) => {
+        const animate = () => {
+            if (progress < targetProgress) {
+                progress += 2;
+                if (progress > targetProgress) progress = targetProgress;
+                progressBar.style.width = `${progress}%`;
+                percentText.textContent = `${progress}%`;
+                if (status) statusText.textContent = status;
+                requestAnimationFrame(animate);
+            } else if (callback) {
+                callback();
+            }
+        };
+        animate();
     };
     
-    // Track image loading
-    images.forEach(img => {
-        if (img.complete) {
-            updateProgress(1, 'Изображения...');
-        } else {
-            img.addEventListener('load', () => updateProgress(1, 'Изображения...'));
-            img.addEventListener('error', () => updateProgress(1, 'Изображения...'));
-        }
-    });
-    
-    // Simulate CSS/JS loading progress
-    stylesheets.forEach((_, i) => {
-        setTimeout(() => updateProgress(1, 'Стили...'), 100 * (i + 1));
-    });
-    
-    scripts.forEach((_, i) => {
-        setTimeout(() => updateProgress(1, 'Скрипты...'), 150 * (i + 1));
-    });
-    
-    // Complete loading
-    window.addEventListener('load', () => {
-        progress = 100;
-        progressBar.style.width = '100%';
-        percentText.textContent = '100%';
-        statusText.textContent = 'Готово!';
-        
+    // Stage 1: DOM ready (0-30%)
+    animateProgress(30, 'Инициализация...', () => {
+        // Stage 2: Styles loaded (30-60%)
         setTimeout(() => {
-            loader.classList.add('loaded');
-            setTimeout(() => loader.remove(), 500);
-        }, 400);
+            animateProgress(60, 'Загрузка стилей...', () => {
+                // Stage 3: Scripts ready (60-85%)
+                setTimeout(() => {
+                    animateProgress(85, 'Подготовка...', null);
+                }, 200);
+            });
+        }, 150);
     });
+    
+    // Complete on window load or timeout (safety)
+    const completeLoading = () => {
+        animateProgress(100, 'Готово!', () => {
+            setTimeout(() => {
+                loader.classList.add('loaded');
+                setTimeout(() => loader.remove(), 500);
+            }, 300);
+        });
+    };
+    
+    // Listen for window load
+    window.addEventListener('load', completeLoading);
+    
+    // Safety timeout - force complete after 4 seconds
+    setTimeout(() => {
+        if (progress < 100) {
+            completeLoading();
+        }
+    }, 4000);
 }
 
 /**
@@ -695,14 +697,6 @@ function initCookieConsent() {
         banner.classList.remove('visible');
         setTimeout(() => banner.remove(), 500);
     });
-}
-
-    if (acceptBtn) {
-        acceptBtn.addEventListener('click', () => {
-            localStorage.setItem('cookiesAccepted', 'true');
-            cookieConsent.style.display = 'none';
-        });
-    }
 }
 
 /**
