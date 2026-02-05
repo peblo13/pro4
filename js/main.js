@@ -358,21 +358,29 @@ function initNavigation() {
         }, { passive: true });
     }
 
-    // Mobile menu toggle
+    // Mobile menu toggle - iOS compatible
     if (hamburger && mobileMenu) {
-        hamburger.addEventListener('click', () => {
+        const toggleMenu = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
             hamburger.classList.toggle('active');
             mobileMenu.classList.toggle('active');
             document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
-        });
+        };
+        
+        // Use both click and touchend for iOS compatibility
+        hamburger.addEventListener('click', toggleMenu);
+        hamburger.addEventListener('touchend', toggleMenu, { passive: false });
 
         // Close menu on link click
         mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
+            const closeMenu = () => {
                 hamburger.classList.remove('active');
                 mobileMenu.classList.remove('active');
                 document.body.style.overflow = '';
-            });
+            };
+            link.addEventListener('click', closeMenu);
+            link.addEventListener('touchend', closeMenu);
         });
 
         // Close menu on outside click

@@ -437,6 +437,9 @@
     height: 50px;
     transition: all var(--transition-fast);
     -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 .hamburger:hover {
