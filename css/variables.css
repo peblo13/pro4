@@ -1,0 +1,177 @@
+﻿/* ============================================
+   ONE PLUS - CSS Variables & Design System
+   FUTURISTIC THEME 2026
+   ============================================ */
+
+:root {
+    /* Colors - Primary - Cyber Blue */
+    --primary: #00d4ff;
+    --primary-dark: #00a8cc;
+    --primary-light: #4de8ff;
+    --primary-50: rgba(0, 212, 255, 0.05);
+    --primary-100: rgba(0, 212, 255, 0.1);
+    --primary-200: rgba(0, 212, 255, 0.2);
+    
+    /* Colors - Secondary - Neon Green */
+    --secondary: #00ff88;
+    --secondary-dark: #00cc6a;
+    --secondary-light: #4dffaa;
+    
+    /* Colors - Accent - Electric Purple */
+    --accent: #bf00ff;
+    --accent-dark: #9900cc;
+    --accent-light: #d24dff;
+    
+    /* Colors - Warm Accent */
+    --warm: #ff6b35;
+    --warm-dark: #e85a2a;
+    --warm-light: #ff8c5a;
+    
+    /* Colors - Neutrals - Dark Theme */
+    --dark: #ffffff;
+    --dark-bg: #0a0a0f;
+    --dark-lighter: #12121a;
+    --dark-card: #16161f;
+    --dark-surface: #1a1a24;
+    --gray-900: #e5e5ea;
+    --gray-800: #d0d0d8;
+    --gray-700: #b0b0bc;
+    --gray-600: #9090a0;
+    --gray-500: #7a7a8a;
+    --gray-400: #5a5a6a;
+    --gray-300: #3a3a48;
+    --gray-200: #2a2a36;
+    --gray-100: #1e1e28;
+    --gray-50: #16161f;
+    --white: #ffffff;
+    
+    /* Background */
+    --bg-body: #08080c;
+    --bg-light: #0f0f15;
+    --bg-dark: #050508;
+    --bg-card: rgba(22, 22, 31, 0.8);
+    --bg-glass: rgba(255, 255, 255, 0.03);
+    --bg-glass-light: rgba(255, 255, 255, 0.05);
+    --bg-glass-heavy: rgba(255, 255, 255, 0.08);
+    --bg-white: #0f0f15;
+    
+    /* Gradients - Futuristic */
+    --gradient-primary: linear-gradient(135deg, #00d4ff 0%, #0088ff 50%, #bf00ff 100%);
+    --gradient-secondary: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+    --gradient-accent: linear-gradient(135deg, #bf00ff 0%, #ff0080 100%);
+    --gradient-dark: linear-gradient(180deg, #0a0a0f 0%, #12121a 100%);
+    --gradient-hero: radial-gradient(ellipse at 50% 0%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+                     radial-gradient(ellipse at 80% 50%, rgba(191, 0, 255, 0.1) 0%, transparent 40%),
+                     radial-gradient(ellipse at 20% 80%, rgba(0, 255, 136, 0.08) 0%, transparent 40%),
+                     linear-gradient(180deg, #0a0a0f 0%, #08080c 100%);
+    --gradient-mesh: radial-gradient(at 40% 20%, rgba(0, 212, 255, 0.15) 0px, transparent 50%),
+                     radial-gradient(at 80% 0%, rgba(191, 0, 255, 0.12) 0px, transparent 50%),
+                     radial-gradient(at 0% 50%, rgba(0, 255, 136, 0.1) 0px, transparent 50%),
+                     radial-gradient(at 80% 50%, rgba(0, 136, 255, 0.1) 0px, transparent 50%),
+                     radial-gradient(at 0% 100%, rgba(191, 0, 255, 0.1) 0px, transparent 50%);
+    --gradient-card: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+    --gradient-border: linear-gradient(135deg, rgba(0, 212, 255, 0.5) 0%, rgba(191, 0, 255, 0.5) 100%);
+    --gradient-glow: linear-gradient(135deg, #00d4ff 0%, #bf00ff 100%);
+    
+    /* Typography */
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    
+    /* Font Sizes */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 1.875rem;
+    --text-4xl: 2.25rem;
+    --text-5xl: 3rem;
+    --text-6xl: 3.75rem;
+    --text-7xl: 4.5rem;
+    
+    /* Font Weights */
+    --font-light: 300;
+    --font-normal: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --font-bold: 700;
+    --font-extrabold: 800;
+    
+    /* Line Heights */
+    --leading-tight: 1.25;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.625;
+    --leading-loose: 2;
+    
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    --spacing-3xl: 4rem;
+    --spacing-4xl: 6rem;
+    --spacing-5xl: 8rem;
+    
+    /* Border Radius */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.5rem;
+    --radius-3xl: 2rem;
+    --radius-full: 9999px;
+    
+    /* Glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --glass-blur: blur(20px);
+    
+    /* Shadows - Futuristic Glow */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+    --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.6);
+    --shadow-2xl: 0 32px 80px rgba(0, 0, 0, 0.7);
+    
+    /* Neon Glow Shadows */
+    --glow-primary: 0 0 20px rgba(0, 212, 255, 0.5), 0 0 40px rgba(0, 212, 255, 0.3), 0 0 60px rgba(0, 212, 255, 0.1);
+    --glow-primary-sm: 0 0 10px rgba(0, 212, 255, 0.4), 0 0 20px rgba(0, 212, 255, 0.2);
+    --glow-primary-lg: 0 0 30px rgba(0, 212, 255, 0.6), 0 0 60px rgba(0, 212, 255, 0.4), 0 0 100px rgba(0, 212, 255, 0.2);
+    --glow-secondary: 0 0 20px rgba(0, 255, 136, 0.5), 0 0 40px rgba(0, 255, 136, 0.3);
+    --glow-accent: 0 0 20px rgba(191, 0, 255, 0.5), 0 0 40px rgba(191, 0, 255, 0.3);
+    --glow-white: 0 0 15px rgba(255, 255, 255, 0.3);
+    
+    --shadow-primary: 0 4px 20px rgba(0, 212, 255, 0.4);
+    --shadow-primary-lg: 0 8px 40px rgba(0, 212, 255, 0.5);
+    
+    /* Transitions */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: 500ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    /* Z-Index */
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-fixed: 300;
+    --z-modal-backdrop: 400;
+    --z-modal: 500;
+    --z-popover: 600;
+    --z-tooltip: 700;
+    
+    /* Container */
+    --container-sm: 640px;
+    --container-md: 768px;
+    --container-lg: 1024px;
+    --container-xl: 1280px;
+    --container-2xl: 1536px;
+    
+    /* Header Height */
+    --header-height: 90px;
+    --header-height-mobile: 75px;
+}
