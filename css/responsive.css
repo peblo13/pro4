@@ -18,15 +18,27 @@
 
     /* Navigation */
     .nav-links {
-        display: none;
+        display: none !important;
     }
 
     .hamburger {
-        display: flex;
+        display: flex !important;
     }
 
     .mobile-menu {
-        display: block;
+        display: block !important;
+    }
+    
+    .header-phone {
+        display: none;
+    }
+    
+    .lang-switcher {
+        display: none;
+    }
+    
+    .header-actions .btn {
+        display: none;
     }
 
     /* Hero */
