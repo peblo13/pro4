@@ -17,7 +17,7 @@
     }
 
     /* Navigation */
-    .nav-links {
+    .nav-main .nav-links {
         display: none !important;
     }
 
@@ -27,6 +27,32 @@
 
     .mobile-menu {
         display: block !important;
+    }
+    
+    .mobile-menu .nav-links {
+        display: flex !important;
+        flex-direction: column;
+    }
+    
+    .mobile-menu .nav-links li {
+        display: block !important;
+        opacity: 1;
+    }
+    
+    .mobile-menu .nav-links a {
+        display: flex !important;
+        color: var(--white);
+    }
+    
+    .mobile-menu .header-actions {
+        display: flex !important;
+        flex-direction: column;
+        gap: var(--spacing-md);
+        margin-top: var(--spacing-xl);
+    }
+    
+    .mobile-menu .header-actions .btn {
+        display: flex !important;
     }
     
     .header-phone {
